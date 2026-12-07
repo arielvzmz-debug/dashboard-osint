@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard OSINT México</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#14202e;--mut:#5a6878;--bd:#dde3ec;--ac:#0b6e6e;--chip:#e8f1f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141b;--card:#18212c;--tx:#e8edf3;--mut:#9aa8b8;--bd:#2a3644;--ac:#4fd1c5;--chip:#1f2f33}}
+:root[data-theme="dark"]{--bg:#0e141b;--card:#18212c;--tx:#e8edf3;--mut:#9aa8b8;--bd:#2a3644;--ac:#4fd1c5;--chip:#1f2f33}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+header{padding:28px 18px 8px;max-width:1100px;margin:auto}
+h1{margin:0 0 4px;font-size:1.6rem}
+header p{margin:0;color:var(--mut);font-size:.95rem}
+.bar{max-width:1100px;margin:14px auto 0;padding:0 18px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:1rem}
+main{max-width:1100px;margin:auto;padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.cat{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.ban{height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff}
+.ban svg{width:64px;height:64px}
+.ban h2{margin:0;font-size:1.02rem;max-width:70%;line-height:1.25}
+ul{list-style:none;margin:0;padding:8px}
+li a{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;color:var(--tx);text-decoration:none}
+li a:hover{background:var(--chip)}
+.n{flex:none;min-width:26px;height:26px;border-radius:50%;background:var(--chip);color:var(--ac);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+li b{display:block;font-size:.95rem}
+li small{color:var(--mut);font-size:.78rem}
+.hide{display:none}
+footer{max-width:1100px;margin:8px auto 28px;padding:14px 18px;color:var(--mut);font-size:.82rem;border-top:1px solid var(--bd)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-gob" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M8 24 32 10l24 14H8Z"/><path d="M14 28v20M26 28v20M38 28v20M50 28v20M8 52h48"/></symbol>
+<symbol id="i-user" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="26" cy="22" r="10"/><path d="M8 54c2-12 10-18 18-18s16 6 18 18"/><circle cx="46" cy="42" r="8"/><path d="m52 48 7 7"/></symbol>
+<symbol id="i-car" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 40v-8l6-12h36l6 12v8H8Z"/><path d="M14 32h36"/><circle cx="20" cy="44" r="5"/><circle cx="44" cy="44" r="5"/></symbol>
+<symbol id="i-gsm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M32 30v26M24 56h16"/><circle cx="32" cy="24" r="4"/><path d="M22 14a14 14 0 0 0 0 20M42 14a14 14 0 0 1 0 20M14 8a24 24 0 0 0 0 32M50 8a24 24 0 0 1 0 32"/></symbol>
+<symbol id="i-map" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c-10 12-10 32 0 44M32 10c10 12 10 32 0 44"/></symbol>
+<symbol id="i-data" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 54V10M10 54h46"/><path d="M18 44V34M30 44V22M42 44V28M52 44V16"/></symbol>
+<symbol id="i-cyber" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 8 12 16v14c0 14 9 24 20 28 11-4 20-14 20-28V16L32 8Z"/><path d="m23 32 7 7 12-14"/></symbol>
+<symbol id="i-world" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="30" cy="34" r="20"/><path d="M10 34h40M30 14c-8 10-8 30 0 40M30 14c8 10 8 30 0 40"/><circle cx="50" cy="12" r="3" fill="currentColor"/><path d="M44 6a10 10 0 0 1 12 12"/></symbol>
+</defs>
+</svg>
+
+<header>
+<h1>Dashboard OSINT · México</h1>
+<p>Fuentes abiertas organizadas por categoría. Todo el contenido es de acceso público.</p>
+</header>
+<div class="bar"><input id="q" type="search" placeholder="Buscar fuente o categoría…" aria-label="Buscar"></div>
+
+<main id="grid">
+<section class="cat" style="--g:#1d4e89"><div class="ban" style="background:linear-gradient(135deg,#1d4e89,#3b82c4)"><h2>México GOB · Búsqueda de personas / empresas</h2><svg><use href="#i-gob"/></svg></div><ul>
+<li><a href="https://rpc.economia.gob.mx/siger2/xhtml/login/login.xhtml" target="_blank" rel="noopener noreferrer"><span class="n">1</span><span><b>SIGER</b><small>Sistema Integral de Gestión Registral</small></span></a></li>
+<li><a href="https://www.cnbv.gob.mx/Paginas/BusquedaEntidades.aspx" target="_blank" rel="noopener noreferrer"><span class="n">2</span><span><b>Hacienda · CNBV</b><small>Comisión Nacional Bancaria y de Valores</small></span></a></li>
+</ul></section>
+
+<section class="cat"><div class="ban" style="background:linear-gradient(135deg,#6b3fa0,#a066d3)"><h2>Nombres de usuario, correos, teléfonos</h2><svg><use href="#i-user"/></svg></div><ul>
+<li><a href="https://fingerprint.to/" target="_blank" rel="noopener noreferrer"><span class="n">3</span><span><b>Fingerprint</b><small>Software for Private &amp; Fraud Investigators</small></span></a></li>
+</ul></section>
+
+<section class="cat"><div class="ban" style="background:linear-gradient(135deg,#b3472d,#e07a4f)"><h2>Vehículos</h2><svg><use href="#i-car"/></svg></div><ul>
+<li><a href="https://www.repuve-consultar.com/consulta-ciudadana" target="_blank" rel="noopener noreferrer"><span class="n">4</span><span><b>REPUVE · Robados</b><small>Consulta ciudadana</small></span></a></li>
+</ul></section>
+
+<section class="cat"><div class="ban" style="background:linear-gradient(135deg,#0b6e6e,#2bb3a3)"><h2>Teléfonos / GSM</h2><svg><use href="#i-gsm"/></svg></div><ul>
+<li><a href="https://sns.ift.org.mx/sns-frontend/consulta-numeracion/numeracion-geografica.xhtml" target="_blank" rel="noopener noreferrer"><span class="n">5</span><span><b>SNS</b><small>Consulta de numeración geográfica (IFT)</small></span></a></li>
+<li><a href="https://opencellid.org/#zoom=13&amp;lat=41.8668&amp;lon=-347.4953" target="_blank" rel="noopener noreferrer"><span class="n">6</span><span><b>OpenCellID</b><small>Base de torres celulares</small></span></a></li>
+<li><a href="https://www.imei.info/es/" target="_blank" rel="noopener noreferrer"><span class="n">7</span><span><b>Verificar IMEI</b><small>imei.info</small></span></a></li>
+</ul></section>
+
+<section class="cat"><div class="ban" style="background:linear-gradient(135deg,#2e7d32,#6bbf59)"><h2>Mapas</h2><svg><use href="#i-map"/></svg></div><ul>
+<li><a href="https://earth.google.com/web/@0,-0.4496,0a,22251752.77375655d,35y,0h,0t,0r/data=CgRCAggBOgMKATBCAggASg0I____________ARAA" target="_blank" rel="noopener noreferrer"><span class="n">8</span><span><b>Google Earth Web</b><small>Imágenes satelitales y 3D</small></span></a></li>
+</ul></section>
+
+<section class="cat"><div class="ban" style="background:linear-gradient(135deg,#9a6b00,#d9a21b)"><h2>Cifras oficiales</h2><svg><use href="#i-data"/></svg></div><ul>
+<li><a href="https://www.inegi.org.mx/app/areasgeograficas/default.aspx#collapse-Resumen" target="_blank" rel="noopener noreferrer"><span class="n">9</span><span><b>INEGI · Mapas</b><small>Áreas geográficas</small></span></a></li>
+<li><a href="https://data.buengobierno.gob.mx/explora/Pais/M%C3%A9xico#clasificacion-de-delitos-mas-frecuentes-" target="_blank" rel="noopener noreferrer"><span class="n">10</span><span><b>Buen Gobierno / Seguridad</b><small>Clasificación de delitos más frecuentes</small></span></a></li>
+<li><a href="https://delitosmexico.onc.org.mx/" target="_blank" rel="noopener noreferrer"><span class="n">11</span><span><b>Delitos México</b><small>Observatorio Nacional Ciudadano</small></span></a></li>
+<li><a href="https://hoyodecrimen.com/cuadrantes-mapa/" target="_blank" rel="noopener noreferrer"><span class="n">12</span><span><b>Delitos CDMX</b><small>Hoyo de Crimen · mapa de cuadrantes</small></span></a></li>
+<li><a href="https://www.gob.mx/sesnsp/acciones-y-programas/datos-abiertos-de-incidencia-delictiva?state=published" target="_blank" rel="noopener noreferrer"><span class="n">13</span><span><b>Secretariado Ejecutivo</b><small>Índice delictivo · datos abiertos</small></span></a></li>
+</ul></section>
+
+<section class="cat"><div class="ban" style="background:linear-gradient(135deg,#8c1c2f,#d04a5f)"><h2>Ciberseguridad México</h2><svg><use href="#i-cyber"/></svg></div><ul>
+<li><a href="https://cybermap.kaspersky.com/es" target="_blank" rel="noopener noreferrer"><span class="n">14</span><span><b>Kaspersky Cybermap</b><small>Amenazas en tiempo real</small></span></a></li>
+</ul></section>
+
+<section class="cat"><div class="ban" style="background:linear-gradient(135deg,#243b55,#4b6b8f)"><h2>México · Internacional</h2><svg><use href="#i-world"/></svg></div><ul>
+<li><a href="https://osirisai.live/?layers=satellites,day_night,cables,sdk_air,sdk_naval,wind_controls,rain_controls" target="_blank" rel="noopener noreferrer"><span class="n">15</span><span><b>OSIRIS</b><small>Satélites, cables, tráfico aéreo y naval</small></span></a></li>
+<li><a href="https://ucdp.uu.se/country/70" target="_blank" rel="noopener noreferrer"><span class="n">16</span><span><b>UCDP</b><small>Conflictos: actores estatales y no estatales</small></span></a></li>
+<li><a href="https://insightcrime.org/es/noticias-crimen-organizado-mexico/" target="_blank" rel="noopener noreferrer"><span class="n">17</span><span><b>InSight Crime México</b><small>Crimen organizado</small></span></a></li>
+<li><a href="https://globalinitiative.net/initiatives/gitoc-latam/" target="_blank" rel="noopener noreferrer"><span class="n">18</span><span><b>Global Initiative · Latinoamérica</b><small>GI-TOC LATAM</small></span></a></li>
+<li><a href="https://www.unodc.org/unodc/es/index.html" target="_blank" rel="noopener noreferrer"><span class="n">19</span><span><b>UNODC</b><small>Oficina de la ONU contra la Droga y el Delito</small></span></a></li>
+<li><a href="https://www.unodc.org/lpomex/uploads/documents/Informes/UNODC_Mexico_Informe_2025-2026.pdf" target="_blank" rel="noopener noreferrer"><span class="n">19b</span><span><b>UNODC México · Informe 2025-2026</b><small>Documento PDF</small></span></a></li>
+</ul></section>
+</main>
+
+<footer>
+<strong>Nota de responsabilidad:</strong> este dashboard reúne únicamente enlaces a fuentes abiertas. El uso que se haga de la información consultada es responsabilidad exclusiva de quien la utiliza. Cualquier información de carácter privado o personal a la que se tenga acceso debe tratarse con reserva y conforme a la normativa aplicable.
+</footer>
+
+<script>
+(function(){
+  var q=document.getElementById('q'),cats=document.querySelectorAll('.cat');
+  q.addEventListener('input',function(){
+    var t=q.value.toLowerCase().trim();
+    cats.forEach(function(c){
+      var any=false;
+      c.querySelectorAll('li').forEach(function(li){
+        var m=!t||c.querySelector('h2').textContent.toLowerCase().indexOf(t)>-1||li.textContent.toLowerCase().indexOf(t)>-1;
+        li.classList.toggle('hide',!m);if(m)any=true;
+      });
+      c.classList.toggle('hide',!any);
+    });
+  });
+})();
+</script>
+</body>
+</html>
